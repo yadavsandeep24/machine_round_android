@@ -2,6 +2,16 @@
     <string name="app_name">Machine Coding Starter</string>
     <string name="home_placeholder">Start building here</string>
 
+    <!-- Payment hold countdown (kotlin.time.Clock demo) -->
+    <string name="expiry_title">Complete payment before the hold expires</string>
+    <string name="expiry_time_left">%1$s left to pay</string>
+    <string name="expiry_expired">Expired</string>
+    <string name="expiry_pay">Pay now</string>
+    <string name="expiry_extend">+30s (%1$d left)</string>
+    <string name="expiry_restart">New hold</string>
+    <string name="expiry_payment_started">Payment started</string>
+    <string name="expiry_hold_expired">The payment hold expired. Start a new one.</string>
+
     <!-- Common -->
     <string name="action_retry">Retry</string>
     <string name="action_back">Back</string>

@@ -34,12 +34,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures {
         compose = true
         buildConfig = true
     }
     testOptions { unitTests.isReturnDefaultValues = true }
+}
+
+// Kotlin 2.3 removed kotlinOptions.jvmTarget; use the compilerOptions DSL.
+kotlin {
+    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 }
 
 // ./gradlew ktlintCheck  (ktlintFormat to auto-fix). Rules live in /.editorconfig
