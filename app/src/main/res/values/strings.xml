@@ -2,6 +2,16 @@
     <string name="app_name">Machine Coding Starter</string>
     <string name="home_placeholder">Start building here</string>
 
+    <!-- Split bill (explicit backing fields demo) -->
+    <string name="split_title">Split the bill</string>
+    <string name="split_total_label">Bill total</string>
+    <string name="split_name_label">Friend\'s name</string>
+    <string name="split_add">Add</string>
+    <string name="split_remove">Remove</string>
+    <string name="split_share">Share split</string>
+    <string name="split_error_amount">Enter a positive amount with at most 2 decimals</string>
+    <string name="split_error_duplicate">That name is already in the split</string>
+
     <!-- Common -->
     <string name="action_retry">Retry</string>
     <string name="action_back">Back</string>

@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -23,19 +22,21 @@ interface UiEffect
  */
 abstract class MviViewModel<I : UiIntent, S : MviState, E : UiEffect>(initialState: S) : ViewModel() {
 
-    private val _state = MutableStateFlow(initialState)
-    val state: StateFlow<S> = _state.asStateFlow()
+    // Kotlin 2.3 explicit backing field: public type is read-only StateFlow,
+    // inside this class `state` smart-casts to MutableStateFlow. No `_state` twin.
+    val state: StateFlow<S>
+        field = MutableStateFlow(initialState)
 
     private val _effects = Channel<E>(Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
 
-    protected val currentState: S get() = _state.value
+    protected val currentState: S get() = state.value
 
     fun onIntent(intent: I) = handleIntent(intent)
 
     protected abstract fun handleIntent(intent: I)
 
-    protected fun setState(reducer: S.() -> S) = _state.update(reducer)
+    protected fun setState(reducer: S.() -> S) = state.update(reducer)
 
     protected fun sendEffect(effect: E) {
         viewModelScope.launch { _effects.send(effect) }
