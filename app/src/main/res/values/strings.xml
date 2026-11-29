@@ -2,6 +2,14 @@
     <string name="app_name">Machine Coding Starter</string>
     <string name="home_placeholder">Start building here</string>
 
+    <!-- Send money abroad (context parameters demo) -->
+    <string name="remit_title">Send money abroad</string>
+    <string name="remit_amount_label">You send (INR)</string>
+    <string name="remit_error_amount">Enter a positive amount with at most 2 decimals</string>
+    <string name="remit_quote">Fee %1$s · Rate %2$s · They get %3$s</string>
+    <string name="remit_below_minimum">Send at least %1$s</string>
+    <string name="remit_unsupported">%1$s to %2$s is not supported yet</string>
+
     <!-- Common -->
     <string name="action_retry">Retry</string>
     <string name="action_back">Back</string>

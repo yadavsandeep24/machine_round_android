@@ -34,12 +34,19 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures {
         compose = true
         buildConfig = true
     }
     testOptions { unitTests.isReturnDefaultValues = true }
+}
+
+// Kotlin 2.3+ removed kotlinOptions.jvmTarget; use the compilerOptions DSL.
+// Context parameters are Stable in Kotlin 2.4: no -Xcontext-parameters flag needed.
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 // ./gradlew ktlintCheck  (ktlintFormat to auto-fix). Rules live in /.editorconfig
@@ -71,6 +78,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm) // used by hiltJavaCompile*
     implementation(libs.hilt.navigation.compose)
 
     implementation(libs.retrofit)

@@ -1,13 +1,13 @@
 [versions]
 agp = "8.7.3"
-kotlin = "2.1.0"
-ksp = "2.1.0-1.0.29"
+kotlin = "2.4.21"
+ksp = "2.3.7"
 coreKtx = "1.15.0"
 lifecycle = "2.8.7"
 activityCompose = "1.9.3"
 composeBom = "2024.12.01"
 navigation = "2.8.5"
-hilt = "2.54"
+hilt = "2.58"
 hiltNavigationCompose = "1.2.0"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
@@ -23,7 +23,7 @@ turbine = "1.2.0"
 mockk = "1.13.13"
 truth = "1.4.4"
 ktlintGradle = "12.1.2"
-ktlint = "1.4.1"
+ktlint = "1.8.0"
 detekt = "1.23.7"
 
 [libraries]
@@ -44,6 +44,9 @@ compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+# Hilt 2.58 bundles kotlin-metadata-jvm 2.3, which cannot read Kotlin 2.4 class metadata.
+# Newer Hilt (2.59+) needs AGP 9, so pin a matching metadata reader instead.
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }

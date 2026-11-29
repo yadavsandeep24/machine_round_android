@@ -12,7 +12,7 @@ import androidx.compose.ui.res.stringResource
 @Suppress("SpreadOperator") // args lists are tiny; the copy is irrelevant
 sealed interface UiText {
     data class Dynamic(val value: String) : UiText
-    data class Res(@StringRes val id: Int, val args: List<Any> = emptyList()) : UiText
+    data class Res(@param:StringRes val id: Int, val args: List<Any> = emptyList()) : UiText
 
     @Composable
     fun asString(): String = when (this) {
